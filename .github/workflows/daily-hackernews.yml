@@ -1,0 +1,19 @@
+name: Daily HackerNews
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # Runs every day at 12:00 UTC (1:00 PM WAT)
+  workflow_dispatch: # Lets you test it manually from the Actions tab
+
+jobs:
+  daily_hackernews:
+    name: Daily HackerNews
+    runs-on: ubuntu-latest
+    steps:
+      - name: Daily Hackernews
+        uses: jiyeonseo/daily-hackernews-action@v1.2
+        with:
+          chat_id: "8505998477"
+          count: 5
+        env:
+          TELEGRAM_KEY: ${{ secrets.TELEGRAM_KEY }}
